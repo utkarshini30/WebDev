@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    .container {
+        display: grid;
+        justify-items: center;
+        align-items: center;
+        align-content: space-around;
+        height:100%;
+        width:100%;
+        grid-template-columns: repeat(3,3fr);
+        grid-gap: 0.5em;
+        gap:20px;
+    }
+
+.card{
+    width:200px;
+    height:100px;
+    padding:10px;
+    border-radius:5%;
+    justify-content:center;
+     /* overflow:hidden; */
+
+}
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: repeat(1, 9fr);
+    }
+}
+
+
+img {
+    width: 200px;
+    height: 100px;
+    object-fit: cover;
+    border-radius:5%;
+
+}
+
+/* 
+div{
+    width:400px;
+    height:400px;
+    background-color:skyblue;
+    border:2px solid black;
+} */
+
+
+</style>
+
+<div class="container">
+    <div class="card"><img src="images/image1.jpeg" alt="Image 1"></div>
+    <div class="card"><img src="images/image2.jpeg" alt="Image 2"></div>
+    <div class="card"><img src="images/image3.jpeg" alt="Image 3"></div>
+    <div class="card"><img src="images/image4.jpeg" alt="Image 4"></div>
+    <div class="card"><img src="images/image5.jpeg" alt="Image 5"></div>
+    <div class="card"><img src="images/image6.jpeg" alt="Image 6"></div>
+    <div class="card"><img src="images/image7.jpeg" alt="Image 7"></div>
+     <div class="card"><img src="images/image8.jpeg" alt="Image 8"></div>
+     <div class="card"><img src="images/image9.jpeg" alt="Image 9"></div>
+
+
+
+</head>
+<body>
