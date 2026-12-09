@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Colour Changing Train</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #dff6ff;
+            padding-top: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* Train Track */
+
+        .track {
+            width: 100%;
+            height: 15px;
+            background-color: #555;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        .track::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: repeating-linear-gradient(
+                to right,
+                #333 0px,
+                #333 20px,
+                transparent 20px,
+                transparent 40px
+            );
+        }
+
+        /* Train */
+
+        .train {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 8px;
+            width: max-content;
+            margin: 0 auto -5px;
+            position: relative;
+            z-index: 2;
+            transition: transform 2s ease;
+        }
+
+        /* Engine */
+
+        .engine {
+            width: 110px;
+            height: 100px;
+            background-color: red;
+            border-radius: 10px 10px 5px 5px;
+            position: relative;
+        }
+
+        .engine::before {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 35px;
+            background: #fff;
+            top: 12px;
+            left: 32px;
+            border-radius: 5px;
+        }
+
+        .engine::after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background: #555;
+            top: -20px;
+            left: 38px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Train Coaches */
+
+        .coach {
+            width: 100px;
+            height: 80px;
+            background-color: blue;
+            border-radius: 8px 8px 5px 5px;
+            position: relative;
+        }
+
+        .window {
+            width: 28px;
+            height: 28px;
+            background-color: white;
+            display: inline-block;
+            margin: 12px 3px;
+            border-radius: 4px;
+        }
+
+        /* Wheels */
+
+        .wheels {
+            display: flex;
+            justify-content: space-around;
+            position: absolute;
+            width: 100%;
+            bottom: -15px;
+        }
+
+        .wheel {
+            width: 30px;
+            height: 30px;
+            background-color: #222;
+            border: 4px solid #888;
+            border-radius: 50%;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            margin-top: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ff9800;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e67e00;
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 18px;
+            color: #333;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Colour Changing Train</h1>
+
+    <p>Click the buttons to control your magical train!</p>
+
+    <!-- Train -->
+
+    <div class="train" id="train">
+
+        <!-- Engine -->
+
+        <div class="engine">
+            <div class="wheels">
+                <div class="wheel"></div>
+                <div class="wheel"></div>
+            </div>
+        </div>
+
+        <!-- Coach 1 -->
+
+        <div class="coach">
+            <div class="window"></div>
+            <div class="window"></div>
+
+            <div class="wheels">
+                <div class="wheel"></div>
+                <div class="wheel"></div>
+            </div>
+        </div>
+
+        <!-- Coach 2 -->
+
+        <div class="coach">
+            <div class="window"></div>
+            <div class="window"></div>
+
+            <div class="wheels">
+                <div class="wheel"></div>
+                <div class="wheel"></div>
+            </div>
+        </div>
+
+        <!-- Coach 3 -->
+
+        <div class="coach">
+            <div class="window"></div>
+            <div class="window"></div>
+
+            <div class="wheels">
+                <div class="wheel"></div>
+                <div class="wheel"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Track -->
+
+    <div class="track"></div>
+
+    <h2 id="message">Your train is ready!</h2>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <button onclick="changeColor()">
+            Change Train Colour
+        </button>
+
+        <button onclick="moveTrain()">
+            Move Train
+        </button>
+
+        <button onclick="changeBackground()">
+            Change Background
+        </button>
+
+        <button onclick="resetTrain()">
+            Reset Train
+        </button>
+
+    </div>
+
+    <script>
+
+        // Train colours
+
+        let colors = [
+            "red",
+            "blue",
+            "green",
+            "orange",
+            "purple",
+            "deeppink",
+            "teal"
+        ];
+
+        let colorIndex = 0;
+
+        // Change train colours
+
+        function changeColor() {
+
+            let engine = document.querySelector(".engine");
+
+            let coaches = document.querySelectorAll(".coach");
+
+            colorIndex++;
+
+            if (colorIndex >= colors.length) {
+                colorIndex = 0;
+            }
+
+            engine.style.backgroundColor = colors[colorIndex];
+
+            coaches.forEach(function(coach) {
+
+                coach.style.backgroundColor = colors[colorIndex];
+
+            });
+
+            document.getElementById("message").innerText =
+                "Your train has a new colour!";
+
+        }
+
+        // Move train
+
+        let moved = false;
+
+        function moveTrain() {
+
+            let train = document.getElementById("train");
+
+            if (moved === false) {
+
+                train.style.transform = "translateX(250px)";
+
+                document.getElementById("message").innerText =
+                    "The train is moving!";
+
+                moved = true;
+
+            } else {
+
+                train.style.transform = "translateX(-250px)";
+
+                document.getElementById("message").innerText =
+                    "The train is coming back!";
+
+                moved = false;
+
+            }
+
+        }
+
+        // Change background
+
+        let backgrounds = [
+            "#dff6ff",
+            "#ffe4e6",
+            "#dcfce7",
+            "#fef3c7",
+            "#e9d5ff"
+        ];
+
+        let bgIndex = 0;
+
+        function changeBackground() {
+
+            bgIndex++;
+
+            if (bgIndex >= backgrounds.length) {
+                bgIndex = 0;
+            }
+
+            document.body.style.backgroundColor =
+                backgrounds[bgIndex];
+
+        }
+
+        // Reset everything
+
+        function resetTrain() {
+
+            colorIndex = 0;
+            bgIndex = 0;
+            moved = false;
+
+            document.querySelector(".engine").style.backgroundColor = "red";
+
+            document.querySelectorAll(".coach").forEach(function(coach) {
+                coach.style.backgroundColor = "blue";
+            });
+
+            document.getElementById("train").style.transform = "translateX(0px)";
+
+            document.body.style.backgroundColor = "#dff6ff";
+
+            document.getElementById("message").innerText =
+                "Your train is ready!";
+
+        }
+
+    </script>
+
+</body>
+</html>

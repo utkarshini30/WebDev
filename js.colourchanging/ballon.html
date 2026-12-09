@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flying Hot Air Balloon</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #bde8ff;
+            min-height: 100vh;
+            padding-top: 35px;
+            transition: background-color 1s;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Sky area */
+
+        .sky {
+            height: 390px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Balloon */
+
+        .balloon {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: top 1.5s ease, transform 1.5s ease;
+        }
+
+        .envelope {
+            width: 180px;
+            height: 220px;
+            background: linear-gradient(
+                to right,
+                #e74c3c 0%,
+                #e74c3c 33%,
+                #f1c40f 33%,
+                #f1c40f 66%,
+                #3498db 66%
+            );
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border-left: 2px solid rgba(255,255,255,0.5);
+            border-right: 2px solid rgba(0,0,0,0.1);
+            left: 0;
+            top: 0;
+        }
+
+        /* Ropes */
+
+        .rope {
+            width: 3px;
+            height: 45px;
+            background: #654321;
+            position: absolute;
+            top: 205px;
+        }
+
+        .rope.left {
+            left: 48px;
+            transform: rotate(-12deg);
+        }
+
+        .rope.right {
+            right: 48px;
+            transform: rotate(12deg);
+        }
+
+        /* Basket */
+
+        .basket {
+            width: 65px;
+            height: 45px;
+            background: #9b552b;
+            border: 4px solid #6e3519;
+            border-radius: 4px 4px 12px 12px;
+            position: absolute;
+            top: 245px;
+            left: 58px;
+        }
+
+        /* Clouds */
+
+        .cloud {
+            width: 90px;
+            height: 30px;
+            background: white;
+            border-radius: 30px;
+            position: absolute;
+            opacity: 0.9;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: "";
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 40px;
+            height: 40px;
+            top: -18px;
+            left: 15px;
+        }
+
+        .cloud::after {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            right: 10px;
+        }
+
+        .cloud1 {
+            top: 90px;
+            left: 12%;
+        }
+
+        .cloud2 {
+            top: 210px;
+            right: 12%;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e87500;
+        }
+
+        #message {
+            color: #333;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Flying Hot Air Balloon</h1>
+    <p>Change its colours and make it fly!</p>
+
+    <div class="sky">
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+
+        <div class="balloon" id="balloon">
+
+            <div class="envelope" id="envelope"></div>
+
+            <div class="rope left"></div>
+            <div class="rope right"></div>
+
+            <div class="basket"></div>
+
+        </div>
+
+    </div>
+
+    <h2 id="message">Your balloon is ready to fly!</h2>
+
+    <div class="buttons">
+
+        <button onclick="changeColor()">Change Balloon Colour</button>
+
+        <button onclick="flyBalloon()">Fly Balloon</button>
+
+        <button onclick="changeSky()">Change Sky</button>
+
+        <button onclick="resetBalloon()">Reset</button>
+
+    </div>
+
+    <script>
+
+        // Balloon colours
+
+        const colors = [
+            "linear-gradient(to right, red 33%, yellow 33%, yellow 66%, blue 66%)",
+            "linear-gradient(to right, purple 33%, pink 33%, pink 66%, orange 66%)",
+            "linear-gradient(to right, green 33%, white 33%, white 66%, red 66%)",
+            "linear-gradient(to right, orange 33%, cyan 33%, cyan 66%, purple 66%)",
+            "linear-gradient(to right, deeppink 33%, gold 33%, gold 66%, teal 66%)"
+        ];
+
+        let colorIndex = 0;
+
+        function changeColor() {
+
+            colorIndex++;
+
+            if (colorIndex >= colors.length) {
+                colorIndex = 0;
+            }
+
+            document.getElementById("envelope").style.background =
+                colors[colorIndex];
+
+            document.getElementById("message").innerText =
+                "Your balloon has a new colour!";
+
+        }
+
+        // Fly balloon up and down
+
+        let isFlying = false;
+
+        function flyBalloon() {
+
+            const balloon = document.getElementById("balloon");
+
+            if (isFlying === false) {
+
+                balloon.style.top = "-20px";
+
+                document.getElementById("message").innerText =
+                    "Your balloon is flying high!";
+
+                isFlying = true;
+
+            } else {
+
+                balloon.style.top = "45px";
+
+                document.getElementById("message").innerText =
+                    "Your balloon is coming down!";
+
+                isFlying = false;
+
+            }
+
+        }
+
+        // Change sky colour
+
+        const skyColors = [
+            "#bde8ff",
+            "#ffd6a5",
+            "#c7f9cc",
+            "#d8c8ff",
+            "#ffc8dd"
+        ];
+
+        let skyIndex = 0;
+
+        function changeSky() {
+
+            skyIndex++;
+
+            if (skyIndex >= skyColors.length) {
+                skyIndex = 0;
+            }
+
+            document.body.style.backgroundColor = skyColors[skyIndex];
+
+        }
+
+        // Reset balloon
+
+        function resetBalloon() {
+
+            colorIndex = 0;
+            skyIndex = 0;
+            isFlying = false;
+
+            document.getElementById("envelope").style.background = colors[0];
+
+            document.getElementById("balloon").style.top = "45px";
+
+            document.body.style.backgroundColor = "#bde8ff";
+
+            document.getElementById("message").innerText =
+                "Your balloon is ready to fly!";
+
+        }
+
+    </script>
+
+</body>
+</html>

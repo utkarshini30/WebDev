@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style> 
+div {
+  width: 100px;
+  height: 100px;
+   position: relative;
+  border-radius: 50%;
+  border:2px solid black;
+
+}
+
+@keyframes myAnimation {
+  
+}
+.div1 {
+    animation-name: myAnimation1;
+    animation-duration: 2s;
+
+}
+.div2 {
+    animation-name: myAnimation2;
+    animation-duration: 2s;
+    animation-delay:2s;
+  
+}
+.div3 {
+    animation-name: myAnimation3;
+    animation-duration: 2s;
+    animation-delay:4s;
+  
+}
+@keyframes myAnimation1 {
+  to {background-color: red;}
+}
+@keyframes myAnimation2 {
+  to {background-color: yellow;}
+}
+@keyframes myAnimation3 {
+  to {background-color: green;}
+}
+
+/* @keyframes myAnimation {
+  from {background-color: pink;}
+  to {background-color: yellow;}
+  background-color: #10e221;
+}
+.div3 {
+    animation-name: myAnimation3;
+  background-color: #ffe83f;
+}
+
+/* @keyframes myAnimation {
+  from {background-color: pink;}
+  to {background-color: yellow;}
+} */
+</style>
+</head>
+<body>
+
+<h1>CSS Animation</h1>
+
+<div class="div1"></div><br>
+<div class="div2"></div><br>
+<div class="div3"></div><br>
+
+
+<p><b>Note:</b> When an animation is finished, it goes back to its original style.</p>
+
+</body>
+</html>
+
+
